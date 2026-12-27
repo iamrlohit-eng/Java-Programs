@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Java Lab Programs</title>
+<style>
+    :root {
+      --bg-base: #f8fafc;
+      --surface: rgba(255, 255, 255, 0.94);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --border-light: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      color: var(--text-main);
+      background-color: var(--bg-base);
+      /* Topographic contour pattern */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%23cbd5e1' stroke-width='1.15' stroke-opacity='0.65'%3E%3Cpath d='M-40 50 C 40 20, 110 110, 180 80 C 250 50, 310 -10, 400 50'/%3E%3Cpath d='M-40 110 C 50 85, 100 175, 180 145 C 260 115, 305 55, 400 110'/%3E%3Cpath d='M-40 170 C 60 150, 95 240, 180 210 C 265 180, 300 120, 400 170'/%3E%3Cpath d='M-40 230 C 55 210, 105 300, 180 270 C 255 240, 305 180, 400 230'/%3E%3Cpath d='M-40 290 C 45 270, 115 360, 180 330 C 245 300, 310 240, 400 290'/%3E%3Cpath d='M-40 350 C 40 330, 110 420, 180 390 C 250 360, 310 300, 400 350'/%3E%3Cpath d='M-40 -10 C 40 -30, 110 60, 180 30 C 250 0, 310 -60, 400 -10'/%3E%3Cellipse cx='95' cy='95' rx='42' ry='24' transform='rotate(-18 95 95)'/%3E%3Cellipse cx='95' cy='95' rx='22' ry='11' transform='rotate(-18 95 95)'/%3E%3Cellipse cx='275' cy='265' rx='48' ry='26' transform='rotate(14 275 265)'/%3E%3Cellipse cx='275' cy='265' rx='24' ry='12' transform='rotate(14 275 265)'/%3E%3C/g%3E%3C/svg%3E");
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #0f172a;
+      color: #fff;
+      text-align: center;
+      padding: 3rem 1.25rem;
+      border-bottom: 3px solid var(--primary);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 1.02rem;
+    }
+
+    .container {
+      max-width: 850px;
+      width: 100%;
+      margin: 2.25rem auto;
+      padding: 0 1.25rem;
+      flex: 1;
+    }
+
+    .view-section {
+      display: none;
+      flex-direction: column;
+      gap: 1.25rem;
+      animation: fadeIn 0.22s ease-out;
+    }
+
+    .view-section.active {
+      display: flex;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 1.85rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+      border-color: #cbd5e1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .card h2 {
+      margin: 0 0 0.45rem;
+      font-size: 1.38rem;
+    }
+
+    .description {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin: 0 0 1.25rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.68rem 1.3rem;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-back {
+      background: #fff;
+      color: var(--text-main);
+      border-color: #cbd5e1;
+    }
+
+    .btn-back:hover {
+      background: #f1f5f9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      background: rgba(248, 250, 252, 0.85);
+      border-top: 1px solid var(--border-light);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  
+    .card:hover { transform: none; }
+    .card { min-width: 0; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; user-select: none; -webkit-user-select: none; }
+    h3 { font-size: 0.95rem; margin: 1rem 0 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    nav a { text-decoration: none; }
+    @media print { body { display: none; } }
+</style>
+</head>
+<body>
+<header><h1>Java Lab Programs</h1><p>Object-Oriented Programming with Java: Programs 1 to 10</p></header>
+<main class="container">
+<div class="view-section active">
+<div class="top-bar"><a class="btn btn-back" href="index.html#labs">← Back to Hub</a></div>
+<nav><a class="badge" href="#p1">Program 1</a><a class="badge" href="#p2">Program 2</a><a class="badge" href="#p3">Program 3</a><a class="badge" href="#p4">Program 4</a><a class="badge" href="#p5">Program 5</a><a class="badge" href="#p6">Program 6</a><a class="badge" href="#p7">Program 7</a><a class="badge" href="#p8">Program 8</a><a class="badge" href="#p9">Program 9</a><a class="badge" href="#p10">Program 10</a></nav>
+<article class="card" id="p1">
+<h2>Program 1: Matrix addition</h2>
+<p class="description">Develop a Java program to add TWO matrices of suitable order N.</p>
+<pre><code>import java.util.Scanner;
+class MatrixAddition
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int n;
+        int[][] a = new int[10][10];
+        int[][] b = new int[10][10];
+        int[][] sum = new int[10][10];
+        System.out.print("Enter the order of matrix N: ");
+        n = sc.nextInt();
+        System.out.println("Enter elements of Matrix A:");
+        for (int i = 0; i &lt; n; i++)
+        {
+            for (int j = 0; j &lt; n; j++)
+            {
+                a[i][j] = sc.nextInt();
+            }
+        }
+        System.out.println("Enter elements of Matrix B:");
+        for (int i = 0; i &lt; n; i++)
+        {
+            for (int j = 0; j &lt; n; j++)
+            {
+                b[i][j] = sc.nextInt();
+            }
+        }
+        for (int i = 0; i &lt; n; i++)
+        {
+            for (int j = 0; j &lt; n; j++)
+            {
+                sum[i][j] = a[i][j] + b[i][j];
+            }
+        }
+        System.out.println("Resultant Matrix:");
+        for (int i = 0; i &lt; n; i++)
+        {
+            for (int j = 0; j &lt; n; j++)
+            {
+                System.out.print(sum[i][j] + " ");
+            }
+            System.out.println();
+        }
+        sc.close();
+    }
+}</code></pre>
+</article>
+<article class="card" id="p2">
+<h2>Program 2: Stack operations</h2>
+<p class="description">Develop a stack class to hold a maximum of 10 integers with suitable methods. Develop a Java main method to illustrate Stack operations.</p>
+<pre><code>class Stack
+{
+    int stack[] = new int[10];
+    int top = -1;
+    void push(int value)
+    {
+        if (top == 9)
+        {
+            System.out.println("Stack Overflow");
+        }
+        else
+        {
+            top++;
+            stack[top] = value;
+            System.out.println(value + " pushed into stack");
+        }
+    }
+
+    void pop()
+    {
+        if (top == -1)
+        {
+            System.out.println("Stack Underflow");
+        }
+        else
+        {
+            System.out.println(stack[top] + " popped from stack");
+            top--;
+        }
+    }
+
+    void display()
+    {
+        if (top == -1)
+        {
+            System.out.println("Stack is empty");
+        }
+        else
+        {
+            System.out.println("Stack elements are:");
+            for (int i = top; i &gt;= 0; i--)
+            {
+                System.out.println(stack[i]);
+            }
+        }
+    }
+}
+
+public class StackDemo
+{
+    public static void main(String[] args)
+    {
+        Stack s = new Stack();
+        s.push(10);
+        s.push(20);
+        s.push(30);
+        s.push(40);
+        s.display();
+        s.pop();
+        s.display();
+    }
+}</code></pre>
+</article>
+<article class="card" id="p3">
+<h2>Program 3: Student objects</h2>
+<p class="description">Create a Java class called Student with the USN,Name,Branch,Phone details as variables within it. Write a Java program to create N Student objects and print the USN, Name, Branch, and Phone of these objects with suitable headings.</p>
+<pre><code>import java.util.Scanner;
+class Student
+{
+    String USN;
+    String Name;
+    String Branch;
+    String Phone;
+    Student(String USN, String Name, String Branch, String Phone)
+    {
+        this.USN = USN;
+        this.Name = Name;
+        this.Branch = Branch;
+        this.Phone = Phone;
+    }
+
+    void display()
+    {
+        System.out.println(USN + "\t" + Name + "\t" + Branch + "\t" + Phone);
+    }
+}
+
+public class StudentDemo
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter number of students: ");
+        int n = sc.nextInt();
+        Student students[] = new Student[n];
+        for (int i = 0; i &lt; n; i++)
+        {
+            System.out.print("Enter USN: ");
+            String usn = sc.next();
+            System.out.print("Enter Name: ");
+            String name = sc.next();
+            System.out.print("Enter Branch: ");
+            String branch = sc.next();
+            System.out.print("Enter Phone: ");
+            String phone = sc.next();
+            students[i] = new Student(usn, name, branch, phone);
+        }
+        System.out.println("\nStudent Details");
+        System.out.println("USN\tName\tBranch\tPhone");
+        for (int i = 0; i &lt; n; i++)
+        {
+            students[i].display();
+        }
+        sc.close();
+    }
+}</code></pre>
+</article>
+<article class="card" id="p4">
+<h2>Program 4: Shape polymorphism</h2>
+<p class="description">Develop a Java program to create a class named Shape. Create three sub classes, namely: circle, triangle and square. Each class has two member functions named draw and erase. Demonstrate the concepts of polymorphism by developing appropriate methods, defining member data, and implementing the main program.</p>
+<pre><code>class Shape
+{
+    void draw()
+    {
+        System.out.println("Drawing Shape");
+    }
+
+    void erase()
+    {
+        System.out.println("Erasing Shape");
+    }
+}
+
+class Circle extends Shape
+{
+    void draw()
+    {
+        System.out.println("Drawing Circle");
+    }
+
+    void erase()
+    {
+        System.out.println("Erasing Circle");
+    }
+}
+
+class Triangle extends Shape
+{
+    void draw()
+    {
+        System.out.println("Drawing Triangle");
+    }
+
+    void erase()
+    {
+        System.out.println("Erasing Triangle");
+    }
+}
+
+class Square extends Shape
+{
+    void draw()
+    {
+        System.out.println("Drawing Square");
+    }
+
+    void erase()
+    {
+        System.out.println("Erasing Square");
+    }
+}
+
+public class ShapeDemo
+{
+    public static void main(String[] args)
+    {
+        Shape s1 = new Circle();
+        Shape s2 = new Triangle();
+        Shape s3 = new Square();
+        s1.draw();
+        s1.erase();
+        s2.draw();
+        s2.erase();
+        s3.draw();
+        s3.erase();
+    }
+}</code></pre>
+</article>
+<article class="card" id="p5">
+<h2>Program 5: Resizable interface</h2>
+<p class="description">Develop a Java program to create an interface Resizable with methods resizeWidth(int width) and resizeHeight(int height) that allow an object to be resized. Create a class Rectangle that implements the Resizable interface and implements the resize methods.</p>
+<pre><code>interface Resizable
+{
+    void resizeWidth(int width);
+    void resizeHeight(int height);
+}
+
+class Rectangle implements Resizable
+{
+    int width;
+    int height;
+    Rectangle(int width, int height)
+    {
+        this.width = width;
+        this.height = height;
+    }
+
+    public void resizeWidth(int width)
+    {
+        this.width = width;
+    }
+
+    public void resizeHeight(int height)
+    {
+        this.height = height;
+    }
+
+    void display()
+    {
+        System.out.println("Width: " + width);
+        System.out.println("Height: " + height);
+    }
+}
+
+public class ResizableDemo
+{
+    public static void main(String[] args)
+    {
+        Rectangle r = new Rectangle(10, 20);
+        System.out.println("Original Rectangle:");
+        r.display();
+        r.resizeWidth(30);
+        r.resizeHeight(40);
+        System.out.println("Resized Rectangle:");
+        r.display();
+    }
+}</code></pre>
+</article>
+<article class="card" id="p6">
+<h2>Program 6: Packages</h2>
+<p class="description">Develop a Java program to create a package named mypack with a class Message, then import and use it.</p>
+<h3>mypack/Message.java</h3>
+<pre><code>package mypack;
+
+public class Message {
+    public void display() {
+        System.out.println("Hello! this is my pack.");
+    }
+}</code></pre>
+<h3>PackageDemo.java</h3>
+<pre><code>import mypack.Message;
+
+class PackageDemo {
+    public static void main(String[] args) {
+        Message m = new Message();
+        m.display();
+    }
+}</code></pre>
+</article>
+<article class="card" id="p7">
+<h2>Program 7: Custom exception</h2>
+<p class="description">Develop a Java program to raise a custom exception (user-defined exception) for DivisionByZero using try, catch, throw and finally.</p>
+<pre><code>class DivisionByZero extends Exception
+{
+    DivisionByZero(String message)
+    {
+        super(message);
+    }
+}
+
+public class DivisionDemo
+{
+    public static void main(String[] args)
+    {
+        int a = 10;
+        int b = 0;
+        try
+        {
+            if (b == 0)
+            {
+                throw new DivisionByZero("Cannot divide by zero");
+            }
+            int result = a / b;
+            System.out.println("Result: " + result);
+        }
+        catch (DivisionByZero e)
+        {
+            System.out.println("Exception: " + e.getMessage());
+        }
+        finally
+        {
+            System.out.println("Finally block executed");
+        }
+    }
+}</code></pre>
+</article>
+<article class="card" id="p8">
+<h2>Program 8: Multithreading</h2>
+<p class="description">Develop a program to create a class MyThread with a class constructor, call the base class constructor, using super and start the thread. The run method of the class starts after this. It can be observed that both main thread and created child thread are executed concurrently.</p>
+<pre><code>class MyThread extends Thread
+{
+    MyThread()
+    {
+        super();
+        start();
+    }
+
+    public void run()
+    {
+        for (int i = 1; i &lt;= 5; i++)
+        {
+            System.out.println("Child Thread: " + i);
+        }
+    }
+}
+
+public class ThreadDemo
+{
+    public static void main(String[] args)
+    {
+        MyThread t = new MyThread();
+        for (int i = 1; i &lt;= 5; i++)
+        {
+            System.out.println("Main Thread: " + i);
+        }
+    }
+}</code></pre>
+</article>
+<article class="card" id="p9">
+<h2>Program 9: Enumeration</h2>
+<p class="description">Develop a Java program using an enumeration called Department containing CSE, ISE, ECE, and MECH. Accept a department name as input and display the selected department using valueOf().</p>
+<pre><code>import java.util.Scanner;
+enum Department {
+    CSE, ISE, ECE, MECH
+}
+
+public class DepartmentDemo {
+    public static void main(String[] args) {
+        String name;
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter department: ");
+        name = sc.next();
+        Department dept = Department.valueOf(name.toUpperCase());
+        System.out.println("Selected Department: " + dept);
+        sc.close();
+    }
+}</code></pre>
+</article>
+<article class="card" id="p10">
+<h2>Program 10: Wrapper classes and autoboxing</h2>
+<p class="description">Develop a Java program to read the marks of three subjects as strings, convert them into wrapper objects, calculate the total and average using autoboxing/unboxing and display the result.</p>
+<pre><code>import java.util.Scanner;
+public class MarksDemo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter marks of Subject 1: ");
+        String s1 = sc.next();
+        System.out.print("Enter marks of Subject 2: ");
+        String s2 = sc.next();
+        System.out.print("Enter marks of Subject 3: ");
+        String s3 = sc.next();
+        Integer mark1 = Integer.valueOf(s1);
+        Integer mark2 = Integer.valueOf(s2);
+        Integer mark3 = Integer.valueOf(s3);
+        int total = mark1 + mark2 + mark3;
+        double average = total / 3.0;
+        System.out.println("Total Marks: " + total);
+        System.out.println("Average Marks: " + average);
+        sc.close();
+    }
+}</code></pre>
+</article>
+</div>
+</main>
+<footer>© Lohith Raj R • Made with ❤️ in Davangere</footer>
+</body>
+</html>
